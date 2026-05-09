@@ -1,7 +1,7 @@
 [project]
 name = "garmin-data-export"
 version = "0.1.0"
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 dependencies = [
     "garminconnect",
     "garth",
