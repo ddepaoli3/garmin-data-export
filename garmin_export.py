@@ -288,7 +288,7 @@ def authenticate(tokenstore: str) -> Garmin:
 
     # Save tokens for next time
     tokenstore_path.mkdir(parents=True, exist_ok=True)
-    garmin.garth.dump(str(tokenstore_path))
+    garmin.client.dump(str(tokenstore_path))
     log.info(f"Authenticated -- tokens saved to {tokenstore_path}")
     log.info("   (Future runs will use cached tokens automatically)")
     return garmin
