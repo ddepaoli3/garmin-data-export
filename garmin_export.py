@@ -1213,23 +1213,13 @@ class GarminExporter:
     def export_activities(self):
         self.md.append("\nActivities\n")
 
-        if self.fetch_all or self.update_mode:
-            activities = safe_call(
-                self.api.get_activities_by_date,
-                self.start_date.isoformat(), self.today.isoformat(), None,
-                label="activities_all",
-            ) or []
-        else:
-            activities = safe_call(
-                self.api.get_activities, 0, self.max_activities,
-                label="activities_list",
-            ) or []
-            if not activities:
-                activities = safe_call(
-                    self.api.get_activities_by_date,
-                    self.start_date.isoformat(), self.today.isoformat(), "",
-                    label="activities_by_date",
-                ) or []
+        activities = safe_call(
+            self.api.get_activities_by_date,
+            self.start_date.isoformat(), self.today.isoformat(), None,
+            label="activities_by_date",
+        ) or []
+        if not self.fetch_all and not self.update_mode and self.max_activities:
+            activities = activities[:self.max_activities]
 
         self.md.append(f"Total activities found: {len(activities)}\n")
         log.info(f"  {len(activities)} activities found, 10 API calls each = up to {len(activities) * 10:,} calls")
